@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Confirming payment{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;">
+  <div class="spinner" id="spinner"></div>
+  <h1 id="heading">Waiting for blockchain confirmation</h1>
+  <p class="sub" id="subtext">This can take a few minutes depending on network congestion. This page updates automatically — you can also close it, we'll still email your invoice.</p>
+  <div id="result" style="display:none;"></div>
+  <a href="{{ url_for('index') }}" style="display:inline-block; margin-top:10px; font-size:13px; color:var(--text-secondary);">Back to home</a>
+</div>
+
+<script>
+const txRef = {{ tx_ref | tojson }};
+const heading = document.getElementById('heading');
+const subtext = document.getElementById('subtext');
+const spinner = document.getElementById('spinner');
+const resultBox = document.getElementById('result');
+
+async function poll() {
+  try {
+    const res = await fetch(`/crypto/status/${txRef}`);
+    const data = await res.json();
+
+    if (data.status === 'SUCCESS') {
+      spinner.style.display = 'none';
+      heading.textContent = 'Payment confirmed';
+      subtext.textContent = '';
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <p>Paid via <strong>${data.payment_method ?? 'crypto'}</strong>.</p>
+        <p style="color:var(--text-muted); font-size:13px;">Reference: ${data.mpesa_receipt ?? '—'}</p>
+        <p style="color:var(--text-muted); font-size:13px;">An SMS and email invoice (if provided) are on the way.</p>
+      `;
+      return;
+    }
+    if (data.status === 'FAILED') {
+      spinner.style.display = 'none';
+      heading.textContent = 'Payment not completed';
+      subtext.textContent = data.result_desc || 'The payment was not confirmed.';
+      return;
+    }
+    setTimeout(poll, 5000);
+  } catch (e) {
+    setTimeout(poll, 5000);
+  }
+}
+poll();
+</script>
+{% endblock %}
