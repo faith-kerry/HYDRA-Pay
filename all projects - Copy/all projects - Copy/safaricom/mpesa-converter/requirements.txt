@@ -1,5 +1,0 @@
-flask
-requests
-fpdf2
-python-dotenv
-email-validator
