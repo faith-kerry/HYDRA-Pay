@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}M-PESA Currency Converter + AI Agent{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <span class="kicker">Accept payments, get paid in your currency</span>
+  <h1>Get paid via M-PESA, card, or crypto —<br>converted to the currency you want.</h1>
+  <p class="lead">
+    Customers pay however is easiest for them. You get an SMS receipt, an
+    emailed PDF invoice, and a live earnings dashboard — automatically.
+  </p>
+</div>
+
+<div class="method-grid">
+  <a class="method-card" href="{{ url_for('pay_mpesa') }}">
+    <div class="icon">📱</div>
+    <h3>Pay with M-PESA</h3>
+    <p>STK push straight to the customer's phone. The fastest way for Kenyan customers to pay.</p>
+    <span class="go">Pay now &rarr;</span>
+  </a>
+  <a class="method-card" href="{{ url_for('pay_card') }}">
+    <div class="icon">💳</div>
+    <h3>Card / Bank Transfer</h3>
+    <p>For customers outside Kenya, or anyone without M-PESA. Powered by Flutterwave.</p>
+    <span class="go">Pay now &rarr;</span>
+  </a>
+  <a class="method-card" href="{{ url_for('pay_crypto') }}">
+    <div class="icon">🪙</div>
+    <h3>Pay with Crypto</h3>
+    <p>BTC, ETH, USDT and more. Hosted checkout with a QR code or wallet link.</p>
+    <span class="go">Pay now &rarr;</span>
+  </a>
+</div>
+
+<p class="section-title">What you get</p>
+<div class="feature-grid">
+  <div class="feature-item">
+    <span class="icon">💱</span>
+    <div>
+      <h4>Automatic currency conversion</h4>
+      <p>KES converted to USD, EUR, or GBP at the live rate, shown to the customer upfront.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="icon">🧾</span>
+    <div>
+      <h4>SMS + email receipts</h4>
+      <p>Every successful payment sends an SMS confirmation and a PDF invoice by email.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="icon">📊</span>
+    <div>
+      <h4>Earnings dashboard</h4>
+      <p>Today, this week, and total earnings across every payment method, in one place.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="icon">🤖</span>
+    <div>
+      <h4>AI voice/text agent</h4>
+      <p>Ask for earnings, trigger a payment request, or resend an invoice — in English or Swahili.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="icon">📓</span>
+    <div>
+      <h4>Ledger photo scanning</h4>
+      <p>Snap a photo of a handwritten sales page and have every item logged automatically.</p>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="icon">🔒</span>
+    <div>
+      <h4>Password-protected dashboard</h4>
+      <p>Only you can see earnings, resend invoices, or talk to the AI agent.</p>
+    </div>
+  </div>
+</div>
+
+<div class="link-row">
+  <a href="{{ url_for('dashboard') }}">View dashboard</a>
+  {% if session.get('is_admin') %}
+    <a href="{{ url_for('agent_page') }}">Open AI agent</a>
+    <a href="{{ url_for('checkout_page') }}">AI checkout</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">Shop owner login</a>
+  {% endif %}
+</div>
+
+{% endblock %}
